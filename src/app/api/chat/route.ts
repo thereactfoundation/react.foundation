@@ -7,6 +7,7 @@ import type {
 } from 'openai/resources/chat/completions';
 import { z } from 'zod';
 import { getServerSession } from 'next-auth';
+import { getToken } from 'next-auth/jwt';
 import { authOptions } from '@/lib/auth';
 import { getOpenAIClient, getResponseModel, getEmbeddingModel } from '@/lib/chatbot/openai';
 import { ensureVectorIndexIfMissing, searchSimilar } from '@/lib/chatbot/vector-store';
@@ -612,7 +613,8 @@ export async function POST(request: NextRequest) {
   try {
     // Get user session to check if they're authenticated with GitHub
     const session = await getServerSession(authOptions);
-    const userGithubToken = session?.accessToken;
+    // The GitHub token is kept out of the browser session; read it from the JWT.
+    const userGithubToken = (await getToken({ req: request }))?.accessToken;
     const userGithubLogin = session?.user?.githubLogin;
 
     const json = await request.json();
