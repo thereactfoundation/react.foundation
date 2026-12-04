@@ -2,9 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const getServerSessionMock = vi.fn();
+const getTokenMock = vi.fn();
 
 vi.mock('next-auth', () => ({
   getServerSession: (...args: unknown[]) => getServerSessionMock(...args),
+}));
+
+vi.mock('next-auth/jwt', () => ({
+  getToken: (...args: unknown[]) => getTokenMock(...args),
 }));
 
 vi.mock('@/lib/auth', () => ({
@@ -14,6 +19,7 @@ vi.mock('@/lib/auth', () => ({
 describe('POST /api/chat feature gate', () => {
   beforeEach(() => {
     getServerSessionMock.mockReset();
+    getTokenMock.mockReset();
     vi.unstubAllEnvs();
     vi.stubEnv('GITHUB_CLIENT_ID', 'test-client-id');
     vi.stubEnv('GITHUB_CLIENT_SECRET', 'test-client-secret');
@@ -64,6 +70,7 @@ describe('POST /api/chat feature gate', () => {
   it('proceeds past the gate when NEXT_PUBLIC_ENABLE_CHATBOT is true', async () => {
     vi.stubEnv('NEXT_PUBLIC_ENABLE_CHATBOT', 'true');
     getServerSessionMock.mockResolvedValue(null);
+    getTokenMock.mockResolvedValue(null);
     const { POST } = await import('./route');
     const request = new NextRequest('https://react.foundation/api/chat', {
       method: 'POST',
@@ -75,5 +82,7 @@ describe('POST /api/chat feature gate', () => {
 
     expect(response.status).toBe(400);
     expect(getServerSessionMock).toHaveBeenCalledTimes(1);
+    // The GitHub token comes from the JWT, not from the browser session.
+    expect(getTokenMock).toHaveBeenCalledWith(expect.objectContaining({ req: request }));
   });
 });
