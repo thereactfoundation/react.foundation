@@ -56,6 +56,12 @@ Setting up Shopify integration:
 - Data visualization
 - Animation system
 
+### [🏢 Members Page](./members-page.md)
+How /members stays in sync with LFX:
+- Nightly GitHub Action that opens a PR
+- Tiers and what gets skipped
+- Fixing names, links and logos in LFX
+
 ## Foundation vs Store
 
 The React Foundation Store is actually two integrated systems:

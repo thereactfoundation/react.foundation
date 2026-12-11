@@ -120,6 +120,8 @@ html {
   --brand-soft: 193 68% 92%;
   --map-water: 194 54% 76%;
   --map-land: 43 20% 95%;
+  /* Member logos are drawn for light backgrounds, so their tiles stay light in both themes. */
+  --logo-surface: 0 0% 100%;
 
   /* CoIS tier marker colors — shared by the map markers, legend, and directory. */
   --map-tier-platinum: #22c7e6;
@@ -221,6 +223,7 @@ html {
   --brand-soft: 194 52% 18%;
   --map-water: 194 35% 30%;
   --map-land: 220 10% 20%;
+  --logo-surface: 210 14% 94%;
   --foundation-hairline-shadow: 220 40% 2%;
   --foundation-shadow-card:
     inset 0 0 0 1px hsl(210 40% 98% / 0.04),
@@ -277,6 +280,7 @@ html {
   --color-brand-soft: hsl(var(--brand-soft));
   --color-map-water: hsl(var(--map-water));
   --color-map-land: hsl(var(--map-land));
+  --color-logo-surface: hsl(var(--logo-surface));
   --radius-field: var(--foundation-radius-field);
   --radius-control: var(--foundation-radius-control);
   --radius-card: var(--foundation-radius-card);

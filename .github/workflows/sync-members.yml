@@ -1,0 +1,49 @@
+name: Sync members from LFX
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *' # nightly, 05:00 UTC
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # The script only uses Node built-ins, so no npm install is needed.
+      - name: Pull members from LFX
+        env:
+          SYNC_SUMMARY_FILE: ${{ runner.temp }}/members-summary.md
+        run: node scripts/sync-members.mjs
+
+      # Opens (or updates) a single PR on the automation/sync-members branch,
+      # only when src/data/members.json or a logo actually changed. Vercel
+      # builds a preview of it; merging deploys to react.foundation.
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: automation/sync-members
+          delete-branch: true
+          add-paths: |
+            src/data/members.json
+            public/images/members
+          commit-message: Update members from LFX
+          title: Update members from LFX
+          body-path: ${{ runner.temp }}/members-summary.md
+          labels: members

@@ -57,7 +57,7 @@ export function MemberPhotoRail() {
       </div>
       <div className="text-center">
         <Link
-          href="/become-a-member"
+          href="/members"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
         >
           Membership enrollment <span aria-hidden>→</span>

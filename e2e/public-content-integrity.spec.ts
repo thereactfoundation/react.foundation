@@ -36,8 +36,8 @@ const editorialRoutes = [
     expected: 'People who write for the foundation',
   },
   {
-    path: '/become-a-member',
-    heading: 'Membership',
+    path: '/members',
+    heading: 'Members',
     expected: 'Membership is handled by the Linux Foundation',
   },
   {
