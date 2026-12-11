@@ -114,7 +114,8 @@ test('home and about expose accurate contribution, governance, and membership ac
   await expect(page.getByRole('link', { name: /Sponsor a library/i })).toHaveAttribute('href', '/libraries');
   await expect(page.getByRole('link', { name: /Open membership enrollment/i })).toHaveAttribute('href', /enrollment\.lfx\.linuxfoundation\.org/);
   await expect(page.getByRole('link', { name: 'Membership enrollment', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Meet our members/i })).toHaveCount(0);
+  // /members is the member directory, synced from LFX.
+  await expect(page.getByRole('link', { name: /Meet our members/i })).toHaveAttribute('href', '/members');
   await expect(page.getByRole('link', { name: /Subscribe/i })).toHaveCount(0);
 
   await page.goto('/about');
