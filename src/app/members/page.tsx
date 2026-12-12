@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getFoundingMemberLogo } from "@/components/home/founding-members";
 import {
   CtaBand,
   FeatureGrid,
@@ -11,7 +12,6 @@ import {
   PublicPageShell,
   Section,
   SectionHeader,
-  Surface,
 } from "@/components/public-site/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -34,72 +34,114 @@ const supportAreas = [
   "Foundation governance and operations",
 ];
 
-function MemberCard({ member }: { member: MemberOrganization }) {
-  const card = (
-    <Surface
-      radius="card"
+function MemberLogo({ member, domain }: { member: MemberOrganization; domain: string }) {
+  if (!member.logo) {
+    return (
+      <span className="text-center font-semibold text-balance wrap-anywhere">
+        {member.name}
+      </span>
+    );
+  }
+
+  const darkSrc = getFoundingMemberLogo(domain)?.darkSrc;
+  // Netlify supplies a single, monochrome mark.
+  const invertOnDark = domain === "netlify.com";
+
+  return (
+    <div
       className={cn(
-        "flex h-full items-center gap-4 p-4 sm:flex-col sm:items-stretch sm:p-5",
-        !member.logo && "sm:justify-center",
-        member.url &&
-          "transition group-hover:border-border-strong group-hover:shadow-raised motion-safe:group-hover:-translate-y-0.5",
+        "relative w-4/5 max-w-32",
+        // The Microsoft artwork occupies only the middle third of its SVG.
+        domain === "microsoft.com" ? "h-full" : "h-10 sm:h-12",
+        !darkSrc && !invertOnDark &&
+          "rounded-field dark:bg-logo-surface dark:ring-8 dark:ring-logo-surface",
       )}
     >
-      {member.logo && (
-        <div className="flex h-16 w-2/5 shrink-0 items-center justify-center rounded-field bg-logo-surface sm:h-24 sm:w-full">
-          <div className="relative h-3/5 w-4/5 max-w-40">
-            <Image
-              src={member.logo}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 32vw, 160px"
-              className="object-contain"
-            />
-          </div>
-        </div>
+      <Image
+        src={member.logo}
+        alt={member.name}
+        fill
+        sizes="128px"
+        className={cn("object-contain", darkSrc && "dark:hidden", invertOnDark && "dark:invert")}
+      />
+      {darkSrc && (
+        <Image
+          src={darkSrc}
+          alt={member.name}
+          fill
+          sizes="128px"
+          className="hidden object-contain dark:block"
+        />
       )}
-      <div className="flex flex-1 items-start justify-between gap-2 sm:flex-none">
-        <h3 className="text-base leading-snug font-semibold tracking-[-0.01em] text-balance text-foreground wrap-anywhere transition-colors group-hover:text-primary">
-          {member.name}
-        </h3>
-        {member.url && (
-          <ArrowUpRight
-            aria-hidden
-            className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
-          />
-        )}
+    </div>
+  );
+}
+
+function MemberLink({ member }: { member: MemberOrganization }) {
+  const domain = URL.parse(member.url ?? "")?.hostname.replace(/^www\./, "") ?? "";
+  const content = (
+    <>
+      <div className="flex h-20 w-full items-center justify-center sm:h-24">
+        <MemberLogo member={member} domain={domain} />
       </div>
-    </Surface>
+      {domain && (
+        <span
+          aria-hidden
+          className="inline-flex max-w-full items-center gap-1.5 font-[family-name:var(--font-geist-mono)] text-[0.6875rem] text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary sm:text-xs"
+        >
+          <span className="wrap-anywhere">{domain}</span>
+          <ArrowUpRight className="size-3.5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+        </span>
+      )}
+    </>
   );
 
-  if (!member.url) return card;
+  const layout = "flex h-full flex-col items-center px-3 py-5 sm:px-6 sm:py-7";
+  if (!member.url) return <div className={layout}>{content}</div>;
 
   return (
     <Link
       href={member.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      title={member.name}
+      className={cn(
+        layout,
+        "group transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+      )}
     >
-      {card}
+      {content}
     </Link>
   );
 }
 
 function TierSection({ tier }: { tier: MembershipTier }) {
   const headingId = `${tier.id}-heading`;
+  const single = tier.members.length === 1;
   return (
-    <Section aria-labelledby={headingId}>
+    <Section
+      aria-labelledby={headingId}
+      className={single ? "md:grid md:grid-cols-[1fr_25%] md:items-center md:gap-8" : undefined}
+    >
       <SectionHeader
         id={headingId}
-        eyebrow={`${tier.members.length} ${tier.members.length === 1 ? "organization" : "organizations"}`}
+        className={single ? "md:not-last:mb-0" : undefined}
+        eyebrow={`${tier.members.length} ${single ? "organization" : "organizations"}`}
         title={tier.name}
         lead={<p>{tier.description}</p>}
       />
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul
+        className={cn(
+          "grid border-y border-border",
+          single ? "md:border-y-0 md:border-l" : "grid-cols-2 lg:grid-cols-4",
+        )}
+      >
         {tier.members.map((member) => (
-          <li key={member.id}>
-            <MemberCard member={member} />
+          <li
+            key={member.id}
+            className="border-border even:border-l max-lg:nth-[n+3]:border-t lg:nth-[4n+3]:border-l lg:nth-[n+5]:border-t"
+          >
+            <MemberLink member={member} />
           </li>
         ))}
       </ul>

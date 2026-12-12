@@ -120,7 +120,7 @@ html {
   --brand-soft: 193 68% 92%;
   --map-water: 194 54% 76%;
   --map-land: 43 20% 95%;
-  /* Member logos are drawn for light backgrounds, so their tiles stay light in both themes. */
+  /* Light backing for member logos without a dark variant. */
   --logo-surface: var(--surface-subtle);
 
   /* CoIS tier marker colors — shared by the map markers, legend, and directory. */

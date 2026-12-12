@@ -130,6 +130,7 @@ test('home and about expose accurate contribution, governance, and membership ac
 const restoredRoutes = [
   { path: '/', heading: 'Building the future of React, together.' },
   { path: '/about', heading: 'About The React Foundation' },
+  { path: '/members', heading: 'Members' },
   { path: '/impact', heading: 'Impact and accountability' },
   { path: '/libraries', heading: 'Ecosystem support' },
   { path: '/scoring', heading: 'How ecosystem support is assessed' },
