@@ -50,8 +50,8 @@ const contributorData: {
       external: true,
     },
     secondaryAction: {
-      href: '/become-a-member',
-      label: 'Membership benefits',
+      href: '/members',
+      label: 'Meet our members',
     },
   },
 ];
