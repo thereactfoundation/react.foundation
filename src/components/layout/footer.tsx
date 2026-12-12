@@ -11,7 +11,7 @@ const footerNav: { heading: string; links: { label: string; href: string }[] }[]
       { label: "Impact", href: "/impact" },
       { label: "Communities", href: "/communities" },
       { label: "Events", href: "/events" },
-      { label: "Summit", href: "/summit" },
+      { label: "Summits", href: "/summit" },
     ],
   },
   {
