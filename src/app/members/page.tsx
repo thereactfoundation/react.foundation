@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import {
   PublicPageShell,
   Section,
   SectionHeader,
+  Surface,
 } from "@/components/public-site/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -32,41 +34,54 @@ const supportAreas = [
   "Foundation governance and operations",
 ];
 
-const tileClassName =
-  "flex aspect-[5/3] items-center justify-center rounded-card border border-border p-6 shadow-soft transition";
-
-function MemberTile({ member }: { member: MemberOrganization }) {
-  const content = member.logo ? (
-    <div className={cn(tileClassName, "bg-logo-surface")}>
-      <div className="relative h-3/5 w-4/5">
-        <Image
-          src={member.logo}
-          alt={member.name}
-          fill
-          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
-          className="object-contain"
-        />
+function MemberCard({ member }: { member: MemberOrganization }) {
+  const card = (
+    <Surface
+      radius="card"
+      className={cn(
+        "flex h-full items-center gap-4 p-4 sm:flex-col sm:items-stretch sm:p-5",
+        !member.logo && "sm:justify-center",
+        member.url &&
+          "transition group-hover:border-border-strong group-hover:shadow-raised motion-safe:group-hover:-translate-y-0.5",
+      )}
+    >
+      {member.logo && (
+        <div className="flex h-16 w-2/5 shrink-0 items-center justify-center rounded-field bg-logo-surface sm:h-24 sm:w-full">
+          <div className="relative h-3/5 w-4/5 max-w-40">
+            <Image
+              src={member.logo}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 32vw, 160px"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
+      <div className="flex flex-1 items-start justify-between gap-2 sm:flex-none">
+        <h3 className="text-base leading-snug font-semibold tracking-[-0.01em] text-balance text-foreground wrap-anywhere transition-colors group-hover:text-primary">
+          {member.name}
+        </h3>
+        {member.url && (
+          <ArrowUpRight
+            aria-hidden
+            className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+          />
+        )}
       </div>
-    </div>
-  ) : (
-    <div className={cn(tileClassName, "bg-surface-raised")}>
-      <span className="text-center text-lg font-semibold tracking-[-0.01em] text-foreground">
-        {member.name}
-      </span>
-    </div>
+    </Surface>
   );
 
-  if (!member.url) return content;
+  if (!member.url) return card;
 
   return (
     <Link
       href={member.url}
       target="_blank"
       rel="noopener noreferrer"
-      title={member.name}
-      className="group block rounded-card transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      {content}
+      {card}
     </Link>
   );
 }
@@ -81,10 +96,10 @@ function TierSection({ tier }: { tier: MembershipTier }) {
         title={tier.name}
         lead={<p>{tier.description}</p>}
       />
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tier.members.map((member) => (
           <li key={member.id}>
-            <MemberTile member={member} />
+            <MemberCard member={member} />
           </li>
         ))}
       </ul>
