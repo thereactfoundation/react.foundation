@@ -7,6 +7,7 @@ import { MetadataRoute } from 'next';
 
 import { REACT_COMMUNITIES } from '@/data/communities';
 import { getAllAuthors } from '@/lib/authors';
+import { contributorsSummit2026 } from '@/lib/events/events';
 import { getAllUpdates } from '@/lib/updates';
 
 const buildEntry = (
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     buildEntry(baseUrl, '/impact', 'weekly', 0.9),
     buildEntry(baseUrl, '/events', 'weekly', 0.9),
     buildEntry(baseUrl, '/summit', 'monthly', 0.9),
+    buildEntry(baseUrl, contributorsSummit2026.link.href, 'yearly', 0.7),
     buildEntry(baseUrl, '/authors', 'weekly', 0.8),
     buildEntry(baseUrl, '/updates', 'weekly', 0.8),
     buildEntry(baseUrl, '/libraries', 'weekly', 0.8),

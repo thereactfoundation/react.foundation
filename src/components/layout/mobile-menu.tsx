@@ -50,7 +50,7 @@ export function MobileMenu({ session, status }: MobileMenuProps) {
     { href: "/impact", label: "Impact" },
     { href: "/communities", label: "Communities" },
     { href: "/events", label: "Events" },
-    { href: "/summit", label: "Summit" },
+    { href: "/summit", label: "Summits" },
   ];
 
   return (

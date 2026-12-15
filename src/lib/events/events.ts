@@ -33,6 +33,22 @@ export const EVENT_FORMAT_LABELS: Record<EventFormat, string> = {
   meetup: "Meetup",
 };
 
+export const contributorsSummit2026 = {
+  slug: "contributors-summit-2026",
+  name: "Contributors Summit 2026",
+  format: "summit",
+  host: "the React Foundation",
+  startDate: "2026-11-10",
+  endDate: "2026-11-12",
+  city: "London",
+  country: "United Kingdom",
+  venue: "Meta King's Cross, 11-21 Canal Reach",
+  summary:
+    "The first summit brought React Foundation working groups together for a day of plenary sessions and two days of hands-on work.",
+  attendance: "Invite only",
+  link: { href: "/summit/2026", label: "View the 2026 summit", external: false },
+} as const satisfies FoundationEvent;
+
 export const FOUNDATION_EVENTS = [
   {
     slug: "react-conf-ghana-2026",
@@ -49,21 +65,7 @@ export const FOUNDATION_EVENTS = [
     attendance: "Tickets available",
     link: { href: "https://reactghana.react.foundation", label: "Visit the event site", external: true },
   },
-  {
-    slug: "contributors-summit-2026",
-    name: "Contributors Summit 2026",
-    format: "summit",
-    host: "the React Foundation",
-    startDate: "2026-11-10",
-    endDate: "2026-11-12",
-    city: "London",
-    country: "United Kingdom",
-    venue: "Meta King's Cross, 11-21 Canal Reach",
-    summary:
-      "Three days for the React Foundation working groups to align, collaborate, and build the roadmap of what comes next for React.",
-    attendance: "Invite only",
-    link: { href: "/summit", label: "Read the participant guide", external: false },
-  },
+  contributorsSummit2026,
   {
     slug: "rendercon-kenya-2026",
     name: "RenderCon Kenya 2026",

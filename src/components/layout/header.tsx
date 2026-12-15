@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { href: "/impact", label: "Impact" },
   { href: "/communities", label: "Communities" },
   { href: "/events", label: "Events" },
-  { href: "/summit", label: "Summit" },
+  { href: "/summit", label: "Summits" },
 ] as const;
 
 export function Header() {
@@ -84,7 +84,7 @@ export function Header() {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-[0.8125rem] transition hover:bg-muted",
+                  "rounded-full px-1.5 py-1.5 text-[0.8125rem] lg:px-3 transition hover:bg-muted",
                   isActive(item.href)
                     ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -136,7 +136,7 @@ export function Header() {
               href="/auth/signin"
               variant="tertiary"
               size="xs"
-              className="border px-3 font-medium"
+              className="border px-3 font-medium max-[380px]:hidden"
             >
               Sign in
             </ButtonLink>

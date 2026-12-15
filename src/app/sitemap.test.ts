@@ -39,6 +39,7 @@ describe('sitemap', () => {
     expect(urls.some((url) => url.startsWith('/store'))).toBe(false);
     expect(urls).toContain('/events');
     expect(urls).toContain('/summit');
+    expect(urls).toContain('/summit/2026');
 
     expect(urls).toEqual(
       expect.arrayContaining([
