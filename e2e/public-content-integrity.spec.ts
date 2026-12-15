@@ -67,6 +67,19 @@ for (const route of editorialRoutes) {
   });
 }
 
+test('membership links redirect permanently and the mobile menu opens the directory', async ({ page, request }) => {
+  const response = await request.get('/become-a-member', { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(new URL(response.headers().location, response.url()).pathname).toBe('/members');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('link', { name: 'Members', exact: true }).click();
+  await expect(page).toHaveURL('/members');
+  await expect(page.getByRole('heading', { name: 'Members', level: 1 })).toBeVisible();
+});
+
 test('the retired coming-soon route resolves to the public home page', async ({ page }) => {
   await page.goto('/coming-soon');
 

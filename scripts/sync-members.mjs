@@ -14,14 +14,12 @@
  *   LFX_PROJECT_SLUG   LFX project slug (default "react-foundation")
  *   SYNC_SUMMARY_FILE  if set, a Markdown summary of changes is written here
  */
-import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_FILE = path.join(ROOT, 'src/data/members.json');
-const LOGO_DIR = path.join(ROOT, 'public/images/members');
 const LOGO_URL_PREFIX = '/images/members/';
 
 const SLUG = process.env.LFX_PROJECT_SLUG || 'react-foundation';
@@ -120,17 +118,20 @@ export const logoExtension = (url, contentType) => {
 export const isUnsafeSvg = (svg) =>
   /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(svg);
 
-export const summarize = (previous, next) => {
+export const summarize = (previous, next, changedLogos = new Set()) => {
   const before = new Map(previous.map((m) => [m.id, m]));
   const after = new Map(next.map((m) => [m.id, m]));
   const lines = [];
   for (const m of next) {
     const old = before.get(m.id);
-    if (!old) lines.push(`- Added **${m.name}** (${m.tier})`);
-    else if (old.tier !== m.tier) lines.push(`- **${m.name}** moved from ${old.tier} to ${m.tier}`);
-    else if (old.name !== m.name) lines.push(`- Renamed **${old.name}** to **${m.name}**`);
-    else if (old.url !== m.url) lines.push(`- **${m.name}** link changed: ${old.url} → ${m.url}`);
-    else if (old.logo !== m.logo) lines.push(`- **${m.name}** logo changed`);
+    if (!old) {
+      lines.push(`- Added **${m.name}** (${m.tier})`);
+      continue;
+    }
+    if (old.tier !== m.tier) lines.push(`- **${m.name}** moved from ${old.tier} to ${m.tier}`);
+    if (old.name !== m.name) lines.push(`- Renamed **${old.name}** to **${m.name}**`);
+    if (old.url !== m.url) lines.push(`- **${m.name}** link changed: ${old.url} → ${m.url}`);
+    if (old.logo !== m.logo || changedLogos.has(m.logo)) lines.push(`- **${m.name}** logo changed`);
   }
   for (const m of previous) {
     if (!after.has(m.id)) lines.push(`- Removed **${m.name}** (${m.tier})`);
@@ -164,6 +165,14 @@ const downloadLogo = async (member) => {
   if (ext === '.svg' && isUnsafeSvg(body.toString('utf8'))) {
     throw new Error('SVG contains scripting');
   }
+  // A CDN can serve an error page with status 200 or a truncated image.
+  // Verify the format and decode the pixels before replacing a working logo.
+  const image = sharp(body, { limitInputPixels: 25_000_000 });
+  const { format } = await image.metadata();
+  if (ext !== (format === 'jpeg' ? '.jpg' : `.${format}`)) {
+    throw new Error(`image format ${format} does not match ${ext}`);
+  }
+  await image.resize(128, 128, { fit: 'inside' }).raw().toBuffer();
   return { file: `${slugify(member.name)}${ext}`, body };
 };
 
@@ -174,7 +183,21 @@ const main = async () => {
   const records = await response.json();
   if (!Array.isArray(records)) throw new Error('LFX API did not return a list of members');
 
-  const previous = await readJson(DATA_FILE, []);
+  const summary = await syncMembers(records, ROOT);
+  console.log(summary);
+
+  if (process.env.SYNC_SUMMARY_FILE) {
+    await writeFile(
+      process.env.SYNC_SUMMARY_FILE,
+      `${summary}\n\nGenerated nightly by \`scripts/sync-members.mjs\` from LFX. Check /members on the Vercel preview before merging.\n`,
+    );
+  }
+};
+
+export const syncMembers = async (records, root) => {
+  const dataFile = path.join(root, 'src/data/members.json');
+  const logoDir = path.join(root, 'public/images/members');
+  const previous = await readJson(dataFile, []);
   const previousById = new Map(previous.map((m) => [m.id, m]));
   const { members, skipped } = selectMembers(records);
   for (const s of skipped) console.log(`Skipping ${s.name} (${s.reason})`);
@@ -202,7 +225,7 @@ const main = async () => {
     }
     if (problem) {
       const old = previousById.get(member.id)?.logo;
-      if (old && (await fileExists(path.join(ROOT, 'public', old)))) {
+      if (old && (await fileExists(path.join(root, 'public', old)))) {
         member.logo = old;
         keep.add(path.basename(old));
         warnings.push(`- **${member.name}**: ${problem}. Kept the previous logo.`);
@@ -220,34 +243,34 @@ const main = async () => {
     logo,
   }));
 
-  await mkdir(LOGO_DIR, { recursive: true });
+  const changedLogos = new Set();
+  await mkdir(logoDir, { recursive: true });
   for (const [file, body] of downloads) {
-    const target = path.join(LOGO_DIR, file);
+    const target = path.join(logoDir, file);
     const existing = await readFile(target).catch(() => null);
-    const same =
-      existing &&
-      createHash('sha256').update(existing).digest('hex') ===
-        createHash('sha256').update(body).digest('hex');
-    if (!same) await writeFile(target, body);
+    if (!existing?.equals(body)) {
+      await writeFile(target, body);
+      changedLogos.add(`${LOGO_URL_PREFIX}${file}`);
+    }
   }
   // Remove logos that are no longer used.
-  for (const entry of await readdir(LOGO_DIR, { withFileTypes: true })) {
+  for (const entry of await readdir(logoDir, { withFileTypes: true })) {
     if (entry.isFile() && !downloads.has(entry.name) && !keep.has(entry.name)) {
-      await rm(path.join(LOGO_DIR, entry.name));
+      await rm(path.join(logoDir, entry.name));
     }
   }
 
-  await mkdir(path.dirname(DATA_FILE), { recursive: true });
-  await writeFile(DATA_FILE, `${JSON.stringify(output, null, 2)}\n`);
+  await mkdir(path.dirname(dataFile), { recursive: true });
+  await writeFile(dataFile, `${JSON.stringify(output, null, 2)}\n`);
 
   const counts = TIER_ORDER.map(
     (tier) => `${tier}: ${output.filter((m) => m.tier === tier).length}`,
   ).join(', ');
-  const changes = summarize(previous, output);
+  const changes = summarize(previous, output, changedLogos);
   const sections = [
     `Synced ${output.length} members from LFX (${counts}).`,
     '',
-    changes.length ? changes.join('\n') : '- No membership changes (logo files may have been updated).',
+    changes.length ? changes.join('\n') : '- No membership or logo changes.',
   ];
   if (warnings.length) sections.push('', '### Needs attention in LFX', '', warnings.join('\n'));
   if (skipped.length) {
@@ -258,15 +281,7 @@ const main = async () => {
       skipped.map((s) => `- ${s.name} (${s.reason})`).join('\n'),
     );
   }
-  const summary = sections.join('\n');
-  console.log(summary);
-
-  if (process.env.SYNC_SUMMARY_FILE) {
-    await writeFile(
-      process.env.SYNC_SUMMARY_FILE,
-      `${summary}\n\nGenerated nightly by \`scripts/sync-members.mjs\` from LFX. LFX is the only source: fix company names, links and logos there. Check /members on the Vercel preview before merging.\n`,
-    );
-  }
+  return sections.join('\n');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

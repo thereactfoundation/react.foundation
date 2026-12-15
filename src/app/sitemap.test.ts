@@ -53,6 +53,7 @@ describe('sitemap', () => {
         '/communities/react-miami',
         '/communities/start',
         '/impact',
+        '/members',
         '/libraries',
         '/privacy',
         '/scoring',

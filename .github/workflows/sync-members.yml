@@ -27,7 +27,11 @@ jobs:
         with:
           node-version: 24
 
-      # The script only uses Node built-ins, so no npm install is needed.
+      # Use the locked version of sharp for image validation.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - run: node --test scripts/sync-members.test.mjs
+
       - name: Pull members from LFX
         env:
           SYNC_SUMMARY_FILE: ${{ runner.temp }}/members-summary.md
@@ -43,6 +47,9 @@ jobs:
           add-paths: |
             src/data/members.json
             public/images/members
+          # Match the action's default committer so the DCO sign-off matches the author.
+          author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
+          signoff: true
           commit-message: Update members from LFX
           title: Update members from LFX
           body-path: ${{ runner.temp }}/members-summary.md

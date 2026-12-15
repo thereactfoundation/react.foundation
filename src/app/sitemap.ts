@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     buildEntry(baseUrl, '/about', 'monthly', 0.8),
     buildEntry(baseUrl, '/about/board-of-directors', 'monthly', 0.7),
     buildEntry(baseUrl, '/about/technical-steering-committee', 'monthly', 0.7),
+    buildEntry(baseUrl, '/members', 'daily', 0.8),
     buildEntry(baseUrl, '/impact', 'weekly', 0.9),
     buildEntry(baseUrl, '/events', 'weekly', 0.9),
     buildEntry(baseUrl, '/summit', 'monthly', 0.9),
