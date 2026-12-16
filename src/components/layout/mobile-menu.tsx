@@ -47,6 +47,7 @@ export function MobileMenu({ session, status }: MobileMenuProps) {
   const navigationLinks = [
     { href: "/updates", label: "News" },
     { href: "/about", label: "About" },
+    { href: "/members", label: "Members" },
     { href: "/impact", label: "Impact" },
     { href: "/communities", label: "Communities" },
     { href: "/events", label: "Events" },

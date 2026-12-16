@@ -40,7 +40,7 @@ export default function FoundationHome() {
               developers rely on.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/become-a-member" size="lg">
+              <ButtonLink href="/members" size="lg">
                 Get involved
               </ButtonLink>
               <ButtonLink href="/about" variant="tertiary" size="lg">

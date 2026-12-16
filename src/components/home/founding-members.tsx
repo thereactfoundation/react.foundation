@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 type ImageMember = {
+  domain: string;
   name: string;
   src: string;
   darkSrc: string;
@@ -27,18 +28,21 @@ function isTextMember(m: Member): m is TextMember {
 const FOUNDING_MEMBERS: Member[] = [
   {
     name: "Meta",
+    domain: "meta.com",
     src: "/assets/founding-members/meta.svg",
     darkSrc: "/assets/founding-members/meta-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Amazon Developer",
+    domain: "amazon.com",
     src: "/assets/founding-members/amazon.svg",
     darkSrc: "/assets/founding-members/amazon-dark.svg",
     maxWidth: 89,
   },
   {
     name: "Microsoft",
+    domain: "microsoft.com",
     src: "/assets/founding-members/microsoft.svg",
     darkSrc: "/assets/founding-members/microsoft-dark.svg",
     maxWidth: 132,
@@ -46,24 +50,28 @@ const FOUNDING_MEMBERS: Member[] = [
   },
   {
     name: "Huawei",
+    domain: "huawei.com",
     src: "/assets/founding-members/huawei.svg",
     darkSrc: "/assets/founding-members/huawei-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Software Mansion",
+    domain: "swmansion.com",
     src: "/assets/founding-members/software-mansion.svg",
     darkSrc: "/assets/founding-members/software-mansion.svg",
     maxWidth: 120,
   },
   {
     name: "Expo",
+    domain: "expo.dev",
     src: "/assets/founding-members/expo.svg",
     darkSrc: "/assets/founding-members/expo-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Callstack",
+    domain: "callstack.com",
     src: "/assets/founding-members/callstack.svg",
     darkSrc: "/assets/founding-members/callstack.svg",
     lightClassName: "brightness-0",
@@ -71,11 +79,18 @@ const FOUNDING_MEMBERS: Member[] = [
   },
   {
     name: "Vercel",
+    domain: "vercel.com",
     src: "/assets/founding-members/vercel.svg",
     darkSrc: "/assets/founding-members/vercel-dark.svg",
     maxWidth: 90,
   },
 ];
+
+export function getFoundingMemberLogo(domain: string) {
+  return FOUNDING_MEMBERS.find(
+    (member): member is ImageMember => !isTextMember(member) && member.domain === domain,
+  );
+}
 
 export function FoundingMembers() {
   return (

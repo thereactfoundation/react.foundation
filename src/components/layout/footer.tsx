@@ -17,7 +17,7 @@ const footerNav: { heading: string; links: { label: string; href: string }[] }[]
   {
     heading: "Participate",
     links: [
-      { label: "Become a member", href: "/become-a-member" },
+      { label: "Become a member", href: "/members" },
       { label: "Find a community", href: "/communities" },
       { label: "Sign in", href: "/auth/signin" },
     ],

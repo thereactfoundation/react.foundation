@@ -1,0 +1,65 @@
+[
+  {
+    "id": "001QP00001MaOOTYA3",
+    "name": "650 Industries, Inc.",
+    "tier": "platinum",
+    "url": "https://expo.dev",
+    "logo": "/images/members/650-industries-inc.svg"
+  },
+  {
+    "id": "001QP00000IikpZYAR",
+    "name": "Amazon",
+    "tier": "platinum",
+    "url": "https://amazon.com",
+    "logo": "/images/members/amazon.svg"
+  },
+  {
+    "id": "001QP00001MZ2TEYA1",
+    "name": "Callstack",
+    "tier": "platinum",
+    "url": "https://callstack.com",
+    "logo": "/images/members/callstack.svg"
+  },
+  {
+    "id": "0014100000TdzABAAZ",
+    "name": "Huawei Technologies Co., Ltd",
+    "tier": "platinum",
+    "url": "https://huawei.com",
+    "logo": "/images/members/huawei-technologies-co-ltd.svg"
+  },
+  {
+    "id": "0014100000TdzwSAAR",
+    "name": "Meta Platforms, Inc.",
+    "tier": "platinum",
+    "url": "https://meta.com",
+    "logo": "/images/members/meta-platforms-inc.svg"
+  },
+  {
+    "id": "0014100000Te0OKAAZ",
+    "name": "Microsoft Corporation",
+    "tier": "platinum",
+    "url": "https://microsoft.com",
+    "logo": "/images/members/microsoft-corporation.svg"
+  },
+  {
+    "id": "001QP00001Gr1cZYAR",
+    "name": "Software Mansion",
+    "tier": "platinum",
+    "url": "https://swmansion.com",
+    "logo": "/images/members/software-mansion.svg"
+  },
+  {
+    "id": "0012M00002VjFabQAF",
+    "name": "Vercel",
+    "tier": "platinum",
+    "url": "https://vercel.com",
+    "logo": "/images/members/vercel.svg"
+  },
+  {
+    "id": "0014100000kgVpPAAU",
+    "name": "Netlify",
+    "tier": "silver",
+    "url": "https://netlify.com",
+    "logo": "/images/members/netlify.svg"
+  }
+]

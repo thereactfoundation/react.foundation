@@ -36,8 +36,8 @@ const editorialRoutes = [
     expected: 'People who write for the foundation',
   },
   {
-    path: '/become-a-member',
-    heading: 'Membership',
+    path: '/members',
+    heading: 'Members',
     expected: 'Membership is handled by the Linux Foundation',
   },
   {
@@ -66,6 +66,19 @@ for (const route of editorialRoutes) {
     await expect(page.locator('footer')).toBeVisible();
   });
 }
+
+test('membership links redirect permanently and the mobile menu opens the directory', async ({ page, request }) => {
+  const response = await request.get('/become-a-member', { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(new URL(response.headers().location, response.url()).pathname).toBe('/members');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('link', { name: 'Members', exact: true }).click();
+  await expect(page).toHaveURL('/members');
+  await expect(page.getByRole('heading', { name: 'Members', level: 1 })).toBeVisible();
+});
 
 test('the retired coming-soon route resolves to the public home page', async ({ page }) => {
   await page.goto('/coming-soon');
@@ -114,7 +127,8 @@ test('home and about expose accurate contribution, governance, and membership ac
   await expect(page.getByRole('link', { name: /Sponsor a library/i })).toHaveAttribute('href', '/libraries');
   await expect(page.getByRole('link', { name: /Open membership enrollment/i })).toHaveAttribute('href', /enrollment\.lfx\.linuxfoundation\.org/);
   await expect(page.getByRole('link', { name: 'Membership enrollment', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Meet our members/i })).toHaveCount(0);
+  // /members is the member directory, synced from LFX.
+  await expect(page.getByRole('link', { name: /Meet our members/i })).toHaveAttribute('href', '/members');
   await expect(page.getByRole('link', { name: /Subscribe/i })).toHaveCount(0);
 
   await page.goto('/about');
@@ -129,6 +143,7 @@ test('home and about expose accurate contribution, governance, and membership ac
 const restoredRoutes = [
   { path: '/', heading: 'Building the future of React, together.' },
   { path: '/about', heading: 'About The React Foundation' },
+  { path: '/members', heading: 'Members' },
   { path: '/impact', heading: 'Impact and accountability' },
   { path: '/libraries', heading: 'Ecosystem support' },
   { path: '/scoring', heading: 'How ecosystem support is assessed' },

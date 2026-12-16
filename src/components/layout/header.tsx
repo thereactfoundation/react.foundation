@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 const NAV_ITEMS = [
   { href: "/updates", label: "News" },
   { href: "/about", label: "About" },
+  { href: "/members", label: "Members" },
   { href: "/impact", label: "Impact" },
   { href: "/communities", label: "Communities" },
   { href: "/events", label: "Events" },

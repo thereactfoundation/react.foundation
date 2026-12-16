@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Membership now lives on /members, which lists members from LFX.
+        source: '/become-a-member',
+        destination: '/members',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           {
