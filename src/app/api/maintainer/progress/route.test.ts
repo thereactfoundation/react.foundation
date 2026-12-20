@@ -69,4 +69,18 @@ describe('POST /api/maintainer/progress GitHub token', () => {
     expect(response.status).toBe(500);
     expect(fetchAggregatedContributionsMock).not.toHaveBeenCalled();
   });
+
+  it('returns an error instead of zero contributions when GitHub rejects the token', async () => {
+    vi.stubEnv('GITHUB_TOKEN', 'expired-server-token');
+    getTokenMock.mockResolvedValue(null);
+    fetchAggregatedContributionsMock.mockRejectedValue(
+      new Error('[github] Failed to fetch GitHub contributions'),
+    );
+    const { POST } = await import('./route');
+
+    const response = await POST(progressRequest());
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toEqual({ error: 'Failed to fetch contribution data.' });
+  });
 });

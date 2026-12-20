@@ -10,6 +10,30 @@ import type {
 } from './base';
 import { ProviderError } from './base';
 
+/**
+ * GitHub answers a login that does not exist with `user: null` and a
+ * NOT_FOUND error. Such a user has no contributions; it is not a failure.
+ */
+function isUnknownUser(response: unknown): boolean {
+  if (typeof response !== 'object' || response === null) {
+    return false;
+  }
+
+  const { data, errors } = response as { data?: { user?: unknown } | null; errors?: unknown };
+
+  return (
+    data?.user === null &&
+    Array.isArray(errors) &&
+    errors.length > 0 &&
+    errors.every(
+      (error: unknown) =>
+        typeof error === 'object' &&
+        error !== null &&
+        (error as { type?: unknown }).type === 'NOT_FOUND'
+    )
+  );
+}
+
 export class GitHubProvider implements ContributionProvider {
   readonly name = 'github';
 
@@ -73,6 +97,9 @@ export class GitHubProvider implements ContributionProvider {
       const data = await response.json();
 
       if (data.errors) {
+        if (isUnknownUser(data)) {
+          return [];
+        }
         throw new Error(`GraphQL errors: ${JSON.stringify(data.errors)}`);
       }
 
