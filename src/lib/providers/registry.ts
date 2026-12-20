@@ -87,16 +87,13 @@ export async function fetchAggregatedContributions(
       const provider = providerRegistry.get(providerName);
       if (!provider) return [];
 
-      try {
-        return await provider.fetchUserContributionsAcrossRepos(
-          username,
-          providerRepos,
-          accessToken
-        );
-      } catch (error) {
-        console.error(`Error fetching from ${providerName}:`, error);
-        return [];
-      }
+      // Let a provider failure reach the caller. An empty list here would
+      // look like a user with no contributions.
+      return provider.fetchUserContributionsAcrossRepos(
+        username,
+        providerRepos,
+        accessToken
+      );
     }
   );
 
