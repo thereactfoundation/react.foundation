@@ -1,43 +1,14 @@
-/* Draft visions for the 17 Dec ratification; the preview picks one with ?vision=. */
-export const VISIONS = [
-  {
-    id: "1",
-    name: "Describe it",
-    text: "Anyone who can describe an interface can build it, and it runs everywhere.",
-  },
-  {
-    id: "2",
-    name: "Worthy of the idea",
-    text: "Anyone with an idea can build an interface worthy of it, on any screen.",
-  },
-  {
-    id: "3",
-    name: "An afternoon",
-    text: "Anyone can turn an idea into a great interface, on any device, in an afternoon.",
-  },
-  {
-    id: "4",
-    name: "Imagined",
-    text: "Every interface people can imagine, anyone can build, and it works wherever people are.",
-  },
-] as const;
+export const VISION =
+  "Build the foundation for user interfaces in the AI era.";
 
-export const AGREED =
-  "Agreed by the Governing Board at the React Contributors Summit in London, November 2026, alongside the working groups that build React.";
+export const MISSION =
+  "Bring together companies and independent contributors to set the next standard for how user interfaces are built.";
+
+export const ADOPTION =
+  "Following the React Contributors Summit in London in November 2026, the Governing Board adopted the Foundation’s vision and mission on December 17, 2026.";
 
 export const GOALS_INTRO =
   "The working groups have mapped their 2027 plans to these goals. Each piece of work gets a named owner, paired with a co-owner from another company.";
-
-export const MISSION = [
-  {
-    label: "Stewardship",
-    text: "The React Foundation provides open, neutral stewardship of React so people can rely on it.",
-  },
-  {
-    label: "Support and research",
-    text: "We support maintainers, run a research lab, and help people and companies contribute engineering work, expertise or funding.",
-  },
-];
 
 export type Goal = {
   id: string;

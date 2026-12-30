@@ -4,7 +4,8 @@ import { Section, Surface } from "@/components/public-site/layout";
 import { cn } from "@/lib/cn";
 
 import {
-  AGREED,
+  ADOPTION,
+  VISION,
   GOALS,
   GOALS_INTRO,
   MISSION,
@@ -62,40 +63,25 @@ function SupportGrid() {
 }
 
 /* A · Refined: today's structure with clearer hierarchy */
-export function VersionA({ vision }: { vision: string }) {
+export function VersionA() {
   return (
     <>
       <Section className="pt-16 sm:pt-24" measure="standard">
         <p className="text-sm font-semibold text-primary">Our vision</p>
         <h1 className="mt-5 max-w-[62rem] text-4xl font-semibold leading-[1.08] tracking-tight text-foreground [text-wrap:balance] sm:text-5xl lg:text-[3.5rem]">
-          {vision}
+          {VISION}
         </h1>
         <p className="mt-7 max-w-[35rem] text-sm leading-6 text-muted-foreground">
-          {AGREED}
+          {ADOPTION}
         </p>
       </Section>
 
       <Section className="pt-16 sm:pt-22" measure="standard">
         <Surface className="grid gap-8 p-7 sm:p-10 md:grid-cols-[0.7fr_1.3fr] md:gap-12">
-          <div>
-            <p className="text-sm font-semibold text-primary">Mission</p>
-            <h2 className="mt-3 text-2xl font-semibold text-foreground">
-              What the Foundation does to get there
-            </h2>
-          </div>
-          <div className="divide-y divide-border">
-            {MISSION.map((part) => (
-              <div
-                key={part.label}
-                className="grid gap-2 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-5"
-              >
-                <span className={cn(label, "pt-1")}>{part.label}</span>
-                <p className="text-base leading-7 text-foreground">
-                  {part.text}
-                </p>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-sm font-semibold text-primary">Our mission</h2>
+          <p className="text-xl font-medium leading-8 text-foreground sm:text-2xl">
+            {MISSION}
+          </p>
         </Surface>
       </Section>
 
@@ -175,7 +161,7 @@ export function VersionA({ vision }: { vision: string }) {
 }
 
 /* B · Editorial: vision as the hero, goals as three columns */
-export function VersionB({ vision }: { vision: string }) {
+export function VersionB() {
   return (
     <>
       <div className="bg-brand-soft py-20 sm:py-28">
@@ -184,28 +170,19 @@ export function VersionB({ vision }: { vision: string }) {
             Vision · Mission · Goals to 2028
           </p>
           <h1 className="mt-7 max-w-[65rem] text-4xl font-semibold leading-[1.04] tracking-tight text-foreground [text-wrap:balance] sm:text-5xl lg:text-[4rem]">
-            {vision}
+            {VISION}
           </h1>
           <p className="mt-8 text-sm text-muted-foreground">
-            Agreed in London, November 2026
+            {ADOPTION}
           </p>
         </Section>
       </div>
 
       <Section className="pt-20 sm:pt-26" measure="standard">
         <div className="grid gap-6 md:grid-cols-[0.5fr_1.5fr] md:gap-12">
-          <p className="text-sm font-semibold text-primary">Mission</p>
-          <p className="text-xl font-medium leading-snug text-muted-foreground [text-wrap:pretty] sm:text-[1.75rem] sm:leading-[1.4]">
-            <span className="text-foreground">
-              The React Foundation provides open, neutral stewardship of React
-            </span>{" "}
-            so people can rely on it. We{" "}
-            <span className="text-foreground">support maintainers</span>,{" "}
-            <span className="text-foreground">run a research lab</span>, and{" "}
-            <span className="text-foreground">
-              help people and companies contribute
-            </span>{" "}
-            engineering work, expertise or funding.
+          <h2 className="text-sm font-semibold text-primary">Mission</h2>
+          <p className="text-xl font-medium leading-snug text-foreground [text-wrap:pretty] sm:text-[1.75rem] sm:leading-[1.4]">
+            {MISSION}
           </p>
         </div>
       </Section>
@@ -314,7 +291,7 @@ function Step({
   );
 }
 
-export function VersionC({ vision }: { vision: string }) {
+export function VersionC() {
   return (
     <>
       <Section className="pt-16 sm:pt-24" measure="standard">
@@ -323,27 +300,20 @@ export function VersionC({ vision }: { vision: string }) {
           Our vision, mission and goals
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">
-          {AGREED}
+          {ADOPTION}
         </p>
       </Section>
 
       <Section className="pt-16 sm:pt-20" measure="standard">
         <Step name="Vision">
           <p className="max-w-[52rem] text-3xl font-semibold leading-[1.15] tracking-tight text-foreground [text-wrap:balance] sm:text-[2.5rem]">
-            {vision}
+            {VISION}
           </p>
         </Step>
         <Step name="Mission">
-          <div className="max-w-3xl space-y-3.5">
-            {MISSION.map((part) => (
-              <p
-                key={part.label}
-                className="text-lg leading-[1.875rem] text-muted-foreground"
-              >
-                {part.text}
-              </p>
-            ))}
-          </div>
+          <p className="max-w-3xl text-lg leading-[1.875rem] text-foreground">
+            {MISSION}
+          </p>
         </Step>
         <Step name="Goals to 2028">
           <p className="mb-5 text-sm text-muted-foreground">
