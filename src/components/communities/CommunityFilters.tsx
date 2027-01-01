@@ -7,7 +7,8 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { RFDS } from '@/components/rfds';
+import { SemanticButton } from '@/components/rfds/semantic-components';
+import { Checkbox } from '@/components/ui/checkbox';
 import { SortDropdown } from '@/components/ui/sort-dropdown';
 import type { CommunityFilters as Filters, CommunityStatusFilter, EventType } from '@/types/community';
 
@@ -89,7 +90,6 @@ export function CommunityFilters() {
     // Add event types if any are selected
     if (newFilters.event_types && newFilters.event_types.length > 0) {
       params.set('types', newFilters.event_types.join(','));
-      console.log('🔍 Event types filter:', newFilters.event_types);
     }
 
     const queryString = params.toString();
@@ -131,14 +131,14 @@ export function CommunityFilters() {
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-foreground">Filters</h3>
         {hasActiveFilters && (
-          <RFDS.SemanticButton
+          <SemanticButton
             variant="ghost"
             size="sm"
             onClick={clearFilters}
             className="text-sm"
           >
             Clear all
-          </RFDS.SemanticButton>
+          </SemanticButton>
         )}
       </div>
 
@@ -177,7 +177,7 @@ export function CommunityFilters() {
           {(['meetup', 'conference', 'workshop', 'hackathon', 'virtual'] as EventType[]).map(
             (type) => (
               <label key={type} className="flex items-center gap-2 cursor-pointer group">
-                <RFDS.Checkbox
+                <Checkbox
                   checked={filters.event_types?.includes(type) || false}
                   onChange={() => toggleEventType(type)}
                   className="w-4 h-4"
@@ -196,39 +196,21 @@ export function CommunityFilters() {
         <SortDropdown
           label="CoIS Tier"
           options={[
-            { value: '', label: '🎯 All Tiers' },
-            { value: 'platinum', label: '💎 Platinum' },
-            { value: 'gold', label: '🏆 Gold' },
-            { value: 'silver', label: '🥈 Silver' },
-            { value: 'bronze', label: '🥉 Bronze' },
+            { value: '', label: 'All tiers' },
+            { value: 'platinum', label: 'Platinum' },
+            { value: 'gold', label: 'Gold' },
+            { value: 'silver', label: 'Silver' },
+            { value: 'bronze', label: 'Bronze' },
           ]}
           value={filters.cois_tier || ''}
           onChange={(value) => updateFilter('cois_tier', value as Filters['cois_tier'])}
         />
       </div>
 
-      {/* Toggles */}
-      {/* <div className="space-y-3 pt-2 border-t border-border">
-
-        <label className="flex items-center gap-2 cursor-pointer group">
-          <input
-            checked={filters.has_upcoming_events || false}
-            onChange={(e) => {
-              console.log('📅 Has upcoming events toggled:', e.target.checked);
-              updateFilter('has_upcoming_events', e.target.checked);
-            }}
-            className="w-4 h-4 rounded border-border text-primary focus:ring-2 focus:ring-primary"
-          />
-          <span className="text-sm text-foreground group-hover:text-primary transition">
-            Recent activity (last 6 months)
-          </span>
-        </label>
-      </div> */}
-
       {/* Apply button (for mobile) */}
-      <RFDS.SemanticButton variant="primary" className="w-full lg:hidden">
+      <SemanticButton variant="primary" className="w-full lg:hidden">
         Apply Filters
-      </RFDS.SemanticButton>
+      </SemanticButton>
     </div>
   );
 }

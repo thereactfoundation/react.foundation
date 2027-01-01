@@ -37,7 +37,9 @@ describe('sitemap', () => {
     expect(urls).not.toContain('/educators');
     expect(urls).not.toContain('/educators/apply');
     expect(urls.some((url) => url.startsWith('/store'))).toBe(false);
+    expect(urls).toContain('/events');
     expect(urls).toContain('/summit');
+    expect(urls).toContain('/summit/2026');
 
     expect(urls).toEqual(
       expect.arrayContaining([
@@ -52,6 +54,7 @@ describe('sitemap', () => {
         '/communities/react-miami',
         '/communities/start',
         '/impact',
+        '/members',
         '/libraries',
         '/privacy',
         '/scoring',

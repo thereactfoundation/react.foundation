@@ -6,18 +6,7 @@ import { ExternalLink, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "@/components/ui/button";
 
-const RFC_REPOS = [
-  {
-    label: "React RFCs",
-    href: "https://github.com/reactjs/rfcs",
-    description: "Core React proposals",
-  },
-  {
-    label: "React Native RFCs",
-    href: "https://github.com/react-native-community/discussions-and-proposals",
-    description: "React Native proposals",
-  },
-];
+import { RFC_REPOS } from "./rfc-repos";
 
 export function RfcPopover() {
   const [open, setOpen] = useState(false);
@@ -69,7 +58,7 @@ export function RfcPopover() {
           aria-label="RFC repositories"
           className={cn(
             "absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden",
-            "rounded-2xl border border-border bg-background shadow-lg",
+            "rounded-card border border-border bg-background shadow-soft",
             "animate-in fade-in-0 zoom-in-95 duration-100",
           )}
         >

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 type ImageMember = {
+  domain: string;
   name: string;
   src: string;
   darkSrc: string;
@@ -27,18 +28,21 @@ function isTextMember(m: Member): m is TextMember {
 const FOUNDING_MEMBERS: Member[] = [
   {
     name: "Meta",
+    domain: "meta.com",
     src: "/assets/founding-members/meta.svg",
     darkSrc: "/assets/founding-members/meta-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Amazon Developer",
+    domain: "amazon.com",
     src: "/assets/founding-members/amazon.svg",
     darkSrc: "/assets/founding-members/amazon-dark.svg",
     maxWidth: 89,
   },
   {
     name: "Microsoft",
+    domain: "microsoft.com",
     src: "/assets/founding-members/microsoft.svg",
     darkSrc: "/assets/founding-members/microsoft-dark.svg",
     maxWidth: 132,
@@ -46,24 +50,28 @@ const FOUNDING_MEMBERS: Member[] = [
   },
   {
     name: "Huawei",
+    domain: "huawei.com",
     src: "/assets/founding-members/huawei.svg",
     darkSrc: "/assets/founding-members/huawei-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Software Mansion",
+    domain: "swmansion.com",
     src: "/assets/founding-members/software-mansion.svg",
     darkSrc: "/assets/founding-members/software-mansion.svg",
     maxWidth: 120,
   },
   {
     name: "Expo",
+    domain: "expo.dev",
     src: "/assets/founding-members/expo.svg",
     darkSrc: "/assets/founding-members/expo-dark.svg",
     maxWidth: 90,
   },
   {
     name: "Callstack",
+    domain: "callstack.com",
     src: "/assets/founding-members/callstack.svg",
     darkSrc: "/assets/founding-members/callstack.svg",
     lightClassName: "brightness-0",
@@ -71,28 +79,39 @@ const FOUNDING_MEMBERS: Member[] = [
   },
   {
     name: "Vercel",
+    domain: "vercel.com",
     src: "/assets/founding-members/vercel.svg",
     darkSrc: "/assets/founding-members/vercel-dark.svg",
     maxWidth: 90,
   },
 ];
 
-export function FoundingMembers() {
+export function getFoundingMemberLogo(domain: string) {
+  return FOUNDING_MEMBERS.find(
+    (member): member is ImageMember => !isTextMember(member) && member.domain === domain,
+  );
+}
+
+export function FoundingMembers({ showAllOnMobile = false }: { showAllOnMobile?: boolean }) {
   return (
-    <section className="scroll-mt-32 py-4">
-      <div className="grid grid-cols-3 items-center gap-6 sm:hidden">
-        {[FOUNDING_MEMBERS[0], FOUNDING_MEMBERS[3], FOUNDING_MEMBERS[2]].map(
-          (member) => (
-            <MemberLogo key={member.name} member={member} compact />
-          ),
-        )}
-      </div>
-      <div className="hidden grid-cols-4 items-center gap-x-8 gap-y-10 sm:grid">
+    <div className="scroll-mt-32 py-4">
+      {!showAllOnMobile && (
+        <div className="grid grid-cols-3 items-center gap-6 sm:hidden">
+          {[FOUNDING_MEMBERS[0], FOUNDING_MEMBERS[3], FOUNDING_MEMBERS[2]].map(
+            (member) => (
+              <MemberLogo key={member.name} member={member} compact />
+            ),
+          )}
+        </div>
+      )}
+      <div
+        className={`items-center gap-x-8 gap-y-7 sm:grid sm:grid-cols-4 sm:gap-y-10 ${showAllOnMobile ? "grid grid-cols-2" : "hidden"}`}
+      >
         {FOUNDING_MEMBERS.map((member) => (
           <MemberLogo key={member.name} member={member} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -5,7 +5,6 @@ declare module "next-auth" {
     user?: DefaultSession["user"] & {
       githubLogin?: string;
     };
-    accessToken?: string;
   }
 }
 

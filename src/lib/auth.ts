@@ -43,11 +43,12 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      // Pass access token and GitHub login to session
+      // The session is sent to the browser (useSession, /api/auth/session).
+      // Keep the GitHub access token out of it: it stays in the encrypted JWT
+      // cookie, and server routes read it with getToken() from next-auth/jwt.
       if (session.user) {
         session.user.githubLogin = token.githubLogin as string | undefined;
       }
-      session.accessToken = token.accessToken as string | undefined;
       return session;
     },
   },

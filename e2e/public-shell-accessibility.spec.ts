@@ -39,7 +39,7 @@ test.describe('public shell accessibility', () => {
     for (const control of [
       page.getByRole('button', { name: /toggle theme/i }),
       page.getByRole('button', { name: /open menu/i }),
-      page.getByRole('link', { name: /^sign in$/i }),
+      page.getByRole('banner').getByRole('link', { name: /^sign in$/i }),
     ]) {
       const box = await control.boundingBox();
       expect(box, 'control should be visible').not.toBeNull();
@@ -51,7 +51,7 @@ test.describe('public shell accessibility', () => {
   test('wrapped page titles retain spaces in their accessible names', async ({ page }) => {
     await page.goto('/about');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'About The React Foundation' }),
+      page.getByRole('heading', { level: 1, name: 'Build the foundation for user interfaces in the AI era.' }),
     ).toBeVisible();
 
     await page.goto('/communities');

@@ -1,14 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { getToken } from "next-auth/jwt";
 
 import {
   determineTier,
   getNextTier,
   ecosystemLibraries,
 } from "@/lib/maintainer-tiers";
-import { getServerAuthSession } from "@/lib/auth";
 import { fetchAggregatedContributions, type RepositoryIdentifier } from "@/lib/providers";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const username = body?.username?.trim();
 
@@ -16,8 +16,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Username is required." }, { status: 400 });
   }
 
-  const session = await getServerAuthSession();
-  const userGithubToken = session?.accessToken;
+  // The GitHub token is kept out of the browser session; read it from the JWT.
+  const jwt = await getToken({ req: request });
+  const userGithubToken = jwt?.accessToken;
   const token = userGithubToken || process.env.GITHUB_TOKEN;
 
   if (!token) {

@@ -5,7 +5,7 @@ export const MISSION =
   "Bring together companies and independent contributors to set the next standard for how user interfaces are built.";
 
 export const ADOPTION =
-  "Following the React Contributors Summit in London in November 2026, the Governing Board adopted the Foundation’s vision and mission on December 17, 2026.";
+  "The Governing Board adopted this vision and mission on December 17, 2026.";
 
 export const GOALS_INTRO =
   "The working groups have mapped their 2027 plans to these goals. Each piece of work gets a named owner, paired with a co-owner from another company.";
