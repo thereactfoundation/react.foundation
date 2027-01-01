@@ -28,6 +28,34 @@ for (const viewport of [
       );
     });
 
+    test("keeps space on both sides of the goals band as the last goal expands", async ({
+      page,
+    }) => {
+      await page.goto("/about");
+      const goal = page.locator("#goal-03");
+      const work = page.getByRole("heading", { name: "How the Foundation works" });
+      const band = page.locator("section").filter({ has: goal });
+
+      for (const expanded of [false, true]) {
+        if (expanded) await goal.locator("summary").click();
+        const last = goal.locator(expanded ? "ul" : "summary");
+        await expect(last).toBeVisible();
+
+        const edge = await band.evaluate((el) => el.getBoundingClientRect().bottom);
+        const end = await last.evaluate((el) => el.getBoundingClientRect().bottom);
+        const start = await work.evaluate((el) => el.getBoundingClientRect().top);
+        // The band's bottom inset mirrors its top, followed by a normal section gap.
+        const inset = await band.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
+        const sectionGap = await page
+          .locator("#governance")
+          .evaluate((el) => parseFloat(getComputedStyle(el.closest("section")!).paddingTop));
+        expect(inset).toBeGreaterThan(0);
+        expect(sectionGap).toBeGreaterThan(inset);
+        expect(edge - end).toBeCloseTo(inset, 1);
+        expect(start - edge).toBeCloseTo(sectionGap, 1);
+      }
+    });
+
     test("expands work, the letter and proposal links in place", async ({ page }) => {
       await page.goto("/about");
       const goal = page.locator("#goal-01");

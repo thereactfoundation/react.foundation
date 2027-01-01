@@ -32,3 +32,22 @@ test('disabled store routes remain dynamic', () => {
     '/store/collections should not be prerendered',
   );
 });
+
+test('About ships the spacing variables used by the shared Section layout', async () => {
+  // A cached build can emit new utilities against an older copy of globals.css.
+  // Check the stylesheets the route loads, not just the source or the class names.
+  await import('../.next/server/app/about/page_client-reference-manifest.js');
+  const { entryCSSFiles } = globalThis.__RSC_MANIFEST['/about/page'];
+  const paths = new Set(Object.values(entryCSSFiles).flat().map((file) => file.path));
+  const sheets = await Promise.all(
+    [...paths].map((path) => readFile(new URL(`../.next/${path}`, import.meta.url), 'utf8')),
+  );
+
+  const css = sheets.join('\n');
+  for (const spacing of ['intro', 'section', 'attached']) {
+    assert.ok(
+      css.includes(`--foundation-space-${spacing}:`),
+      `Missing --foundation-space-${spacing} in the About CSS. Rebuild without the build cache.`,
+    );
+  }
+});
