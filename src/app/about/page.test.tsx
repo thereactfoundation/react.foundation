@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import MissionPage from "./page";
+import AboutPage from "./page";
 
 vi.mock("@/components/layout/footer", () => ({ Footer: () => null }));
 
-describe("the mission page", () => {
-  const html = renderToStaticMarkup(<MissionPage />);
+describe("the about page", () => {
+  const html = renderToStaticMarkup(<AboutPage />);
 
   it("shows the vision and mission adopted on December 17", () => {
     expect(html).toContain("Build the foundation for user interfaces in the AI era.");
@@ -23,8 +23,7 @@ describe("the mission page", () => {
     }
   });
 
-  it("has no layout or wording selector", () => {
-    expect(html).not.toContain("Design review:");
-    expect(html).not.toContain("/about/mission?");
+  it("has no link to the retired mission page", () => {
+    expect(html).not.toContain("/about/mission");
   });
 });
