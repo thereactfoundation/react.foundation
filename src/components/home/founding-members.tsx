@@ -92,22 +92,26 @@ export function getFoundingMemberLogo(domain: string) {
   );
 }
 
-export function FoundingMembers() {
+export function FoundingMembers({ showAllOnMobile = false }: { showAllOnMobile?: boolean }) {
   return (
-    <section className="scroll-mt-32 py-4">
-      <div className="grid grid-cols-3 items-center gap-6 sm:hidden">
-        {[FOUNDING_MEMBERS[0], FOUNDING_MEMBERS[3], FOUNDING_MEMBERS[2]].map(
-          (member) => (
-            <MemberLogo key={member.name} member={member} compact />
-          ),
-        )}
-      </div>
-      <div className="hidden grid-cols-4 items-center gap-x-8 gap-y-10 sm:grid">
+    <div className="scroll-mt-32 py-4">
+      {!showAllOnMobile && (
+        <div className="grid grid-cols-3 items-center gap-6 sm:hidden">
+          {[FOUNDING_MEMBERS[0], FOUNDING_MEMBERS[3], FOUNDING_MEMBERS[2]].map(
+            (member) => (
+              <MemberLogo key={member.name} member={member} compact />
+            ),
+          )}
+        </div>
+      )}
+      <div
+        className={`items-center gap-x-8 gap-y-7 sm:grid sm:grid-cols-4 sm:gap-y-10 ${showAllOnMobile ? "grid grid-cols-2" : "hidden"}`}
+      >
         {FOUNDING_MEMBERS.map((member) => (
           <MemberLogo key={member.name} member={member} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 

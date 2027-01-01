@@ -51,7 +51,7 @@ test.describe('public shell accessibility', () => {
   test('wrapped page titles retain spaces in their accessible names', async ({ page }) => {
     await page.goto('/about');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'About The React Foundation' }),
+      page.getByRole('heading', { level: 1, name: 'Build the foundation for user interfaces in the AI era.' }),
     ).toBeVisible();
 
     await page.goto('/communities');

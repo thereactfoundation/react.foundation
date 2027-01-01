@@ -132,17 +132,18 @@ test('home and about expose accurate contribution, governance, and membership ac
   await expect(page.getByRole('link', { name: /Subscribe/i })).toHaveCount(0);
 
   await page.goto('/about');
-  await expect(page.getByRole('heading', { name: 'Transparent governance' })).toBeVisible();
-  await expect(page.getByText('Open financials')).toBeVisible();
-  await expect(page.getByText('Community input')).toBeVisible();
-  await expect(page.getByText('Quarterly reports')).toBeVisible();
-  await expect(page.getByText('Open source values')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Explore supported libraries/i })).toHaveAttribute('href', '/libraries');
+  const governance = page.locator('#governance');
+  await expect(governance.getByRole('heading', { name: 'Governance' })).toBeVisible();
+  await expect(governance.getByRole('link', { name: 'Board of Directors' })).toHaveAttribute('href', '/about/board-of-directors');
+  await expect(governance.getByRole('link', { name: 'Technical Steering Committee' })).toHaveAttribute('href', '/about/technical-steering-committee');
+  await governance.getByText('Funding and public reporting').click();
+  await expect(governance.getByText(/plans to publish funding decisions/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore projects and sponsorships' })).toHaveAttribute('href', '/libraries');
 });
 
 const restoredRoutes = [
   { path: '/', heading: 'Building the future of React, together.' },
-  { path: '/about', heading: 'About The React Foundation' },
+  { path: '/about', heading: 'Build the foundation for user interfaces in the AI era.' },
   { path: '/members', heading: 'Members' },
   { path: '/impact', heading: 'Impact and accountability' },
   { path: '/libraries', heading: 'Ecosystem support' },
